@@ -5,5 +5,5 @@ import path from "node:path";
 export default defineConfig({
   plugins: [react()],
   resolve: { alias: { "@": path.resolve(__dirname, ".") } },
-  test: { include: ["lib/**/*.test.ts", "content/**/*.test.ts"], environment: "node" },
+  test: { include: ["lib/**/*.test.ts", "content/**/*.test.ts", "components/**/*.test.tsx"], environment: "node" },
 });
