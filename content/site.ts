@@ -3,6 +3,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   founder: "João Lemos",
   location: "Campina Grande-PB",
+  copyrightYear: 2026,
   githubUser: "joaolemos01",
   whatsapp: {
     number: "5583986783915",
