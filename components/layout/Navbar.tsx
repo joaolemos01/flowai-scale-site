@@ -89,9 +89,11 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button href={whatsappLink()} size="sm" className="hidden sm:inline-flex">
-            Agendar diagnóstico
-          </Button>
+          <span className="hidden sm:block">
+            <Button href={whatsappLink()} size="sm">
+              Agendar diagnóstico
+            </Button>
+          </span>
           <button
             ref={menuButton}
             type="button"
