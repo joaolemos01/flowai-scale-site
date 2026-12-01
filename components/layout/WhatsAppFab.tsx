@@ -12,8 +12,9 @@ export function WhatsAppFab() {
   useEffect(() => {
     const hero = document.querySelector("[data-hero]");
     if (!hero) {
-      setVisible(true);
-      return;
+      // páginas sem hero (ex.: projetos): mostra o botão desde o início
+      const id = requestAnimationFrame(() => setVisible(true));
+      return () => cancelAnimationFrame(id);
     }
     const io = new IntersectionObserver(([e]) => setVisible(!e.isIntersecting), { threshold: 0 });
     io.observe(hero);
