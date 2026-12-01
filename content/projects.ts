@@ -19,7 +19,7 @@ export const projects: Project[] = [
   {
     slug: "betania-advocacia",
     title: "Betânia Batista Advocacia",
-    context: "Site institucional · cliente real",
+    context: "Site institucional para cliente real",
     summary:
       "Presença online para um escritório de advocacia trabalhista e previdenciária de Campina Grande que atende clientes de todo o Brasil.",
     challenge:
