@@ -51,3 +51,5 @@ logo-flowai.png.jpeg
 # playwright
 /test-results/
 /playwright-report/
+
+.claude/
