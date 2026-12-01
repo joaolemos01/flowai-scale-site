@@ -113,9 +113,20 @@ Uma família: **Archivo** (variável, eixos de peso e largura — `next/font/goo
 │ [aba 3]  │  Tecnologias (chips)   [Pedir diagnóstico desta área]  │
 └───────────────────────────────────────────────────────────────────┘
   (mobile: abas viram seletor horizontal rolável acima do painel)
-┌ CASES · do GitHub ────────────────────────────────────────────────┐
-│ filtros: Todos · Java · HTML · Python …  (derivados dos repos)    │
+┌ CASES ────────────────────────────────────────────────────────────┐
+│ Projetos entregues                                                │
+│ [ card grande: Betânia Advocacia · prévia · Ver projeto ]         │
+│                                   → /projetos/betania-advocacia   │
+│ Do laboratório (GitHub, automático)                               │
+│ filtros: Todos · Java · HTML …                                    │
 │ [card] [card] [card]   ← ordenados por último push                │
+└───────────────────────────────────────────────────────────────────┘
+┌ /projetos/[slug] ─────────────────────────────────────────────────┐
+│ ← voltar     Título · contexto        [Desktop | Mobile]          │
+│ ┌ ● ● ●  betaniabatistaadvocacia.com.br ──────────────────────┐   │
+│ │  captura da página inteira, rolável dentro da moldura       │   │
+│ └─────────────────────────────────────────────────────────────┘   │
+│ Desafio → Arquitetura → Impacto · stack · [Abrir site] [Código]   │
 └───────────────────────────────────────────────────────────────────┘
 ┌ STACK ────────────────────────────────────────────────────────────┐
 │ Em produção: n8n · Python · Java · PostgreSQL/Supabase · SQL ·    │
@@ -151,10 +162,28 @@ Cada aba: problema, o que entregamos, tecnologias, CTA de WhatsApp com mensagem 
 
 Sem números de impacto. No lugar de "métricas", cada aba lista **o que o sistema passa a fazer** (ex.: "responde em segundos, inclusive fora do horário").
 
-### 5.4 Cases (alimentado pelo GitHub)
+### 5.4 Cases — duas camadas
+
+**A. Projetos entregues (curados, com página própria)**
+- Fonte: `content/projects.ts`, uma entrada por projeto pronto: `slug`, título, cliente/contexto, resumo, `desafio`, `arquitetura`, `impacto` (qualitativo, sem números inventados), stack, URL de produção, URL do repo, capturas.
+- Na home: cards grandes (hoje 1 — Betânia Batista Advocacia). Clicar abre `/projetos/[slug]` (rota estática via `generateStaticParams`).
+- Página do projeto:
+  - **Captura navegável:** moldura de navegador (barra com a URL real do projeto) contendo a captura da página inteira; o visitante rola dentro da moldura como se navegasse. Alternância **Desktop / Mobile** (moldura de celular no modo mobile). Imagens otimizadas via `next/image`, carregadas sob demanda.
+  - Abaixo: Desafio → Arquitetura → Impacto (é uma sequência real, então a numeração/seta faz sentido aqui), stack em chips, botões "Abrir site real" e "Ver código".
+  - CTA de WhatsApp: "Quero um projeto assim".
+  - Metadata/OG próprios por projeto.
+- Capturas geradas por script de desenvolvimento (`scripts/capture.ts`, Playwright): página inteira em 1440px e 390px, salvas em WebP em `public/projects/<slug>/desktop.webp` e `mobile.webp`. Roda manualmente (`npm run capture -- <slug>`) ao adicionar ou atualizar um projeto. Não roda no deploy.
+- Para projetos sem interface (APIs), a moldura mostra um "terminal" com requisição e resposta de exemplo, definidos no próprio `projects.ts` (campo opcional `apiExample`).
+- Sem iframe ao vivo: o site da Betânia bloqueia exibição em frame (`X-Frame-Options: DENY`, `frame-ancestors 'none'`) e essa proteção **não** será alterada.
+
+Texto do case Betânia (rascunho a partir do README; João revisa):
+- Desafio: escritório de advocacia trabalhista e previdenciária de Campina Grande precisava de presença online profissional, rápida e confiável para atender clientes de todo o Brasil.
+- Arquitetura: HTML/CSS puros sem JavaScript, paleta 60-30-10, variações de logo geradas por script, container Docker + Nginx em VPS com Easypanel, HTTPS automático (Traefik/Let's Encrypt), cabeçalhos de segurança (CSP, HSTS, anti-clickjacking).
+- Impacto: site no ar em domínio próprio, carregamento rápido, superfície de ataque mínima e contato direto via WhatsApp.
+
+**B. Do laboratório (automático do GitHub)**
 - Fonte: `GET https://api.github.com/users/joaolemos01/repos?per_page=100`, filtrar `topics` contendo `portfolio`, ordenar por `pushed_at` desc. Revalidação ISR: 3600s. `GITHUB_TOKEN` opcional (env) para evitar limite de requisições.
-- Card: nome humanizado (`api-notificacoes-design-patterns` → "API Notificações Design Patterns"), descrição, linguagem principal, demais topics como tags (exceto `portfolio`), "atualizado há X dias", links "Ver código" e "Ver demo" (se `homepage` existir). Forks recebem a marca "Trilha de estudos".
-- Enriquecimento opcional: `content/case-notes.ts` mapeia nome do repo → `{ desafio, arquitetura, impacto }`. Se existir, o card ganha um bloco expansível "Desafio → Arquitetura → Impacto". Se não existir, o card funciona só com dados do GitHub.
+- Card compacto: nome humanizado (`api-notificacoes-design-patterns` → "API Notificações Design Patterns"), descrição, linguagem principal, demais topics como tags (exceto `portfolio`), "atualizado há X dias", links "Ver código" e "Ver demo" (se `homepage` existir). Forks recebem a marca "Trilha de estudos". Se o repo também estiver em `projects.ts`, o card ganha o link "Ver case".
 - Filtro por linguagem (chips gerados a partir dos repos exibidos; "Todos" padrão).
 - Estado vazio (nenhum repo com o topic, ou API falhou no primeiro build): mensagem "Os projetos estão sendo publicados no GitHub" + link para o perfil. Falha em revalidação mantém a última versão boa (comportamento padrão do ISR).
 
@@ -177,24 +206,29 @@ Dois grupos rotulados "Em produção" e "Em formação" (AWS com nota "certifica
 app/
   layout.tsx          fontes, metadata, JSON-LD
   page.tsx            compõe as seções; export const revalidate = 3600
+  projetos/[slug]/page.tsx  página do projeto com captura navegável
   opengraph-image.tsx imagem OG gerada (logo + headline)
   sitemap.ts, robots.ts
 components/
   layout/  Navbar, Footer, WhatsAppFab, FlowRail
   hero/    Hero, FlowDiagram
-  sections/ Solutions, Cases (+ CaseCard, CaseFilter), Stack, Founder
+  sections/ Solutions, Cases (+ ProjectCard, LabCard, LabFilter), Stack, Founder
+  project/ BrowserFrame, PhoneFrame, ScrollCapture, ViewportToggle, ApiTerminal
   ui/      Button, Badge, Chip, Section
 content/
   site.ts        contatos, URLs, mensagens de WhatsApp
   solutions.ts   textos das 3 abas
   stack.ts       itens e grupos
   founder.ts     PAS, trajetória, certificações
-  case-notes.ts  enriquecimento opcional dos repos
+  projects.ts    projetos entregues (curados)
+scripts/
+  capture.ts     Playwright: gera capturas desktop/mobile de um projeto
 lib/
   github.ts      fetch + filtro + normalização (tipado)
   whatsapp.ts    monta link wa.me com texto codificado
 public/
   brand/flowai-mark.svg, foto-joao-lemos.jpg
+  projects/<slug>/desktop.webp, mobile.webp
 ```
 
 - Server Components por padrão; Client Components só onde há interação (Navbar, abas, filtro, diagrama, FAB).
@@ -215,9 +249,12 @@ Recriar o símbolo (o "F" com seta) em SVG com o gradiente `#1943D3 → #38A9E1 
 - Stack inclui Docker, APIs REST e LLMs (do currículo), além da lista do briefing.
 - WhatsApp flutuante só aparece depois do hero.
 - Domínio via variável de ambiente (`NEXT_PUBLIC_SITE_URL`) até o domínio ser definido.
+- Capturas navegáveis geradas por Playwright em vez de iframe (escolha do João: captura navegável).
+- Texto do case Betânia redigido a partir do README do repositório.
+- Texto PAS mantido literal, incluindo "AWS Cloud".
 
 ## 9. Ação necessária do João (fora do código)
-- Adicionar o topic `portfolio` nos repositórios que devem aparecer, e preencher descrição + campo "Website" (demo) de cada um.
+- Instalar e autenticar o `gh` (ou editar manualmente) para aplicar nos 3 repositórios: topic `portfolio`, descrição e campo "Website" — textos aprovados na conversa de 2026-12-01.
 - Informar o domínio quando estiver definido.
 
 ## 10. Deixado para o construtor
