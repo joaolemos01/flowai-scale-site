@@ -1,10 +1,11 @@
 import { getLabRepos } from "@/lib/github-cached";
+import { settleLabFeed } from "@/lib/github";
 import { caseSlugByRepo, projects } from "@/content/projects";
 import { LabGrid } from "./LabGrid";
 import { ProjectCard } from "./ProjectCard";
 
 export async function Cases() {
-  const { repos, fetchedAt } = await getLabRepos();
+  const { repos, fetchedAt } = await settleLabFeed(getLabRepos);
   return (
     <div className="space-y-20">
       <div>

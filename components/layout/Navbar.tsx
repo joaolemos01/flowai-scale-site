@@ -38,15 +38,37 @@ export function Navbar() {
 
   useEffect(() => {
     if (!open) return;
+    // foco entra no menu e fica preso entre o botão de fechar e os itens do diálogo
+    const focusables = () => {
+      const dialog = document.getElementById("menu-mobile");
+      const items = dialog ? Array.from(dialog.querySelectorAll<HTMLElement>("a[href], button")) : [];
+      return menuButton.current ? [menuButton.current, ...items] : items;
+    };
+    const raf = requestAnimationFrame(() => focusables()[1]?.focus());
+    const outside = [document.getElementById("conteudo"), document.querySelector("footer")].filter(
+      (el): el is HTMLElement => !!el,
+    );
+    outside.forEach((el) => el.setAttribute("inert", ""));
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
         menuButton.current?.focus();
+        return;
       }
+      if (e.key !== "Tab") return;
+      const list = focusables();
+      if (!list.length) return;
+      const i = list.indexOf(document.activeElement as HTMLElement);
+      const next = e.shiftKey ? (i <= 0 ? list.length - 1 : i - 1) : i === list.length - 1 || i === -1 ? 0 : i + 1;
+      e.preventDefault();
+      list[next].focus();
     };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
+      cancelAnimationFrame(raf);
+      outside.forEach((el) => el.removeAttribute("inert"));
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };

@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // workspace local do processo de execução (não versionado)
+    ".superpowers/**",
+    "test-results/**",
   ]),
 ]);
 

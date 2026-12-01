@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchLabRepos, normalizeRepos } from "./github";
+import { fetchLabRepos, normalizeRepos, settleLabFeed } from "./github";
 
 const raw = [
   { name: "a", topics: ["portfolio", "java"], pushed_at: "2026-11-20T00:00:00Z", description: null, language: null, homepage: "", fork: false, html_url: "u/a" },
@@ -27,17 +27,17 @@ describe("normalizeRepos", () => {
 describe("fetchLabRepos", () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it("devolve [] quando a API responde erro (ex.: limite estourado)", async () => {
+  it("lança quando a API responde erro, para o cache manter a última versão boa", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 403 }));
-    await expect(fetchLabRepos()).resolves.toEqual([]);
+    await expect(fetchLabRepos()).rejects.toThrow("403");
   });
-  it("devolve [] quando a rede falha", async () => {
+  it("lança quando a rede falha", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
-    await expect(fetchLabRepos()).resolves.toEqual([]);
+    await expect(fetchLabRepos()).rejects.toThrow("offline");
   });
-  it("devolve [] quando o corpo não é uma lista", async () => {
+  it("lança quando o corpo não é uma lista", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({ message: "x" }) }));
-    await expect(fetchLabRepos()).resolves.toEqual([]);
+    await expect(fetchLabRepos()).rejects.toThrow();
   });
   it("busca o usuário configurado e normaliza", async () => {
     const f = vi.fn().mockResolvedValue({ ok: true, json: async () => raw });
@@ -45,5 +45,15 @@ describe("fetchLabRepos", () => {
     const out = await fetchLabRepos();
     expect(f.mock.calls[0][0]).toBe("https://api.github.com/users/joaolemos01/repos?per_page=100");
     expect(out.map((r) => r.name)).toEqual(["b", "a"]);
+  });
+});
+
+describe("settleLabFeed", () => {
+  it("devolve o feed quando a carga funciona", async () => {
+    const feed = { repos: [], fetchedAt: "2026-12-01T00:00:00Z" };
+    await expect(settleLabFeed(async () => feed)).resolves.toBe(feed);
+  });
+  it("cai no feed vazio quando não há nada em cache e a carga falha", async () => {
+    await expect(settleLabFeed(async () => { throw new Error("403"); })).resolves.toMatchObject({ repos: [] });
   });
 });
