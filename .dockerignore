@@ -1,0 +1,16 @@
+node_modules
+.next
+.git
+.superpowers
+.claude
+docs
+e2e
+test-results
+playwright-report
+*.log
+.env*
+!.env.example
+curriculo-joao-lemos.pdf.pdf
+logo-flowai.png.jpeg
+Dockerfile
+.dockerignore

@@ -1,6 +1,9 @@
 export const site = {
   name: "FlowAI Scale",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  domain: "flowaiscale.tech",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.NODE_ENV === "production" ? "https://flowaiscale.tech" : "http://localhost:3000"),
   founder: "João Lemos",
   location: "Campina Grande-PB",
   copyrightYear: 2026,
