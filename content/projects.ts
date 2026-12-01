@@ -32,8 +32,8 @@ export const projects: Project[] = [
     liveUrl: "https://betaniabatistaadvocacia.com.br",
     repoName: "site-betania-advocacia",
     captures: {
-      desktop: { src: "/projects/betania-advocacia/desktop.webp", width: 1440, height: 5200 },
-      mobile: { src: "/projects/betania-advocacia/mobile.webp", width: 780, height: 14000 },
+      desktop: { src: "/projects/betania-advocacia/desktop.webp", width: 1440, height: 6984 },
+      mobile: { src: "/projects/betania-advocacia/mobile.webp", width: 499, height: 16000 },
     },
   },
 ];
