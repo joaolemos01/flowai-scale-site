@@ -19,6 +19,8 @@ const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
   display: "swap",
+  // só o diagrama do hero usa: não disputa o carregamento da fonte do título
+  preload: false,
 });
 
 const defaultTitle = "FlowAI Scale — Automação Inteligente, Agentes de IA e Engenharia de Software";
