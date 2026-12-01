@@ -35,7 +35,7 @@ export function ProjectCard({ project }: { project: Project }) {
           </div>
           {project.captures ? (
             <Image
-              src={project.captures.desktop}
+              src={project.captures.desktop.src}
               alt=""
               width={1440}
               height={900}

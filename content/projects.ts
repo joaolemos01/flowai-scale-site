@@ -1,3 +1,5 @@
+export type Capture = { src: string; width: number; height: number };
+
 export type Project = {
   slug: string;
   title: string;
@@ -9,7 +11,7 @@ export type Project = {
   stack: string[];
   liveUrl?: string;
   repoName?: string;
-  captures?: { desktop: string; mobile: string };
+  captures?: { desktop: Capture; mobile: Capture };
   apiExample?: { request: string; response: string };
 };
 
@@ -30,8 +32,8 @@ export const projects: Project[] = [
     liveUrl: "https://betaniabatistaadvocacia.com.br",
     repoName: "site-betania-advocacia",
     captures: {
-      desktop: "/projects/betania-advocacia/desktop.webp",
-      mobile: "/projects/betania-advocacia/mobile.webp",
+      desktop: { src: "/projects/betania-advocacia/desktop.webp", width: 1440, height: 5200 },
+      mobile: { src: "/projects/betania-advocacia/mobile.webp", width: 780, height: 14000 },
     },
   },
 ];
