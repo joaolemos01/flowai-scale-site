@@ -7,10 +7,12 @@ import { Stack } from "@/components/sections/Stack";
 import { stackIntro } from "@/content/stack";
 import { FounderAside, FounderStory } from "@/components/sections/Founder";
 import { founder } from "@/content/founder";
+import { FlowRail } from "@/components/layout/FlowRail";
 
 export default function Home() {
   return (
     <main id="conteudo">
+      <FlowRail />
       <Hero />
       <Section id="solucoes" title="Soluções para operar no próximo nível" intro={solutionsIntro}>
         <Solutions />
