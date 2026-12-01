@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #080c11;
+  --color-surface: #101820;
+  --color-surface-2: #18222c;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-text: #e8eef3;
+  --color-muted: #8a9aa8;
+  --color-accent: #38a9e1;
+  --color-accent-ink: #04121b;
+  --color-brand-deep: #1943d3;
+  --color-brand-glow: #a4f7ff;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --text-xs: 0.875rem;   /* 14 */
+  --text-base: 1.0625rem; /* 17 */
+  --text-lg: 1.3125rem;  /* 21 */
+  --text-xl: 1.6875rem;  /* 27 */
+  --text-2xl: 2.125rem;  /* 34 */
+  --text-3xl: 2.6875rem; /* 43 */
+  --text-4xl: 3.375rem;  /* 54 */
+  --text-5xl: 4.25rem;   /* 68 */
+
+  --radius-panel: 20px;
+  --radius-card: 14px;
+  --radius-btn: 10px;
+
+  --gradient-brand: linear-gradient(135deg, #1943d3 0%, #38a9e1 55%, #a4f7ff 100%);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: rgb(56 169 225 / 0.35);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-sans);
+  font-variation-settings: "wdth" 122;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+@utility font-wide {
+  font-variation-settings: "wdth" 118;
+}
