@@ -1,14 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { navItems } from "@/content/nav";
 
 export function FlowRail() {
-  const { scrollYProgress } = useScroll();
-  const reduce = useReducedMotion();
-  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
+  const fill = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<string | null>(null);
+
+  // progresso de leitura: um listener passivo + rAF, escrevendo direto no transform (sem re-render)
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      if (fill.current) fill.current.style.transform = `scaleY(${p})`;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   useEffect(() => {
     const els = navItems.map((n) => document.getElementById(n.id)).filter((el): el is HTMLElement => !!el);
@@ -25,10 +44,11 @@ export function FlowRail() {
   return (
     <nav aria-label="Progresso da página" className="fixed left-8 top-1/2 z-30 hidden -translate-y-1/2 xl:block">
       <div className="relative h-[46vh] w-px bg-line">
-        <motion.div
+        <div
+          ref={fill}
           aria-hidden
-          className="absolute inset-x-0 top-0 h-full origin-top"
-          style={{ background: "var(--gradient-brand)", scaleY: reduce ? scrollYProgress : smooth }}
+          className="absolute inset-x-0 top-0 h-full origin-top transition-transform duration-150 ease-out motion-reduce:transition-none"
+          style={{ background: "var(--gradient-brand)", transform: "scaleY(0)" }}
         />
         <ol className="absolute inset-0 flex flex-col justify-between">
           {navItems.map((item) => {
@@ -47,7 +67,9 @@ export function FlowRail() {
                     }`}
                   />
                   <span
-                    className={`hidden whitespace-nowrap text-[0.8rem] transition-opacity min-[1440px]:inline ${on ? "text-text opacity-100" : "text-muted opacity-0 group-hover:opacity-100"}`}
+                    className={`hidden whitespace-nowrap text-[0.8rem] transition-opacity min-[1440px]:inline ${
+                      on ? "text-text opacity-100" : "text-muted opacity-0 group-hover:opacity-100"
+                    }`}
                   >
                     {item.label}
                   </span>

@@ -13,7 +13,8 @@ const archivo = Archivo({
   variable: "--font-archivo",
   subsets: ["latin"],
   axes: ["wdth"],
-  display: "swap",
+  // optional: sem troca tardia de fonte no título (era o que derrubava o LCP no celular)
+  display: "optional",
 });
 
 const jetbrains = JetBrains_Mono({

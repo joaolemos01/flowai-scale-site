@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Bot, Check, Server, Workflow, type LucideIcon } from "lucide-react";
 import { solutions, type Solution } from "@/content/solutions";
 import { Button } from "@/components/ui/Button";
@@ -14,8 +13,6 @@ const ICONS: Record<Solution["id"], LucideIcon> = { agentes: Bot, processos: Wor
 export function Solutions() {
   const [active, setActive] = useState(0);
   const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
-  const reduce = useReducedMotion();
-  const current = solutions[active];
 
   const select = (i: number) => {
     const n = (i + solutions.length) % solutions.length;
@@ -44,7 +41,6 @@ export function Solutions() {
       <div
         role="tablist"
         aria-label="Soluções"
-        aria-orientation="vertical"
         className="-mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0"
       >
         {solutions.map((s, i) => {
@@ -87,18 +83,15 @@ export function Solutions() {
       </div>
 
       <div className="relative min-h-[34rem] rounded-[var(--radius-panel)] border border-line bg-surface p-6 sm:p-8 md:p-10">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
+        {solutions.map((current, i) => (
+          <div
             key={current.id}
             role="tabpanel"
             id={`painel-${current.id}`}
             aria-labelledby={`tab-${current.id}`}
             tabIndex={0}
-            initial={reduce ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.22, ease: "easeOut" }}
-            className="rounded-md"
+            hidden={i !== active}
+            className="panel-in rounded-md"
           >
             <h3 className="font-display text-[1.6875rem] leading-tight">{current.tab}</h3>
             <p className="mt-4 max-w-[40rem] text-muted text-pretty">{current.problem}</p>
@@ -139,8 +132,8 @@ export function Solutions() {
                 Pedir diagnóstico desta área
               </Button>
             </div>
-          </motion.div>
-        </AnimatePresence>
+          </div>
+        ))}
       </div>
     </div>
   );

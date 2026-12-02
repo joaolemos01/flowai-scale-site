@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import { Bot, CalendarCheck, Database, MessageCircle, type LucideIcon } from "lucide-react";
 import { flowSteps, type FlowStepId } from "@/content/hero";
 
@@ -17,12 +17,20 @@ const HOLD_MS = 2600;
 const LAST = flowSteps.length - 1;
 
 export function FlowDiagram() {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { margin: "-10% 0px" });
+  const [inView, setInView] = useState(false);
   const animated = !reduce;
   const [step, setStep] = useState(0);
   const current = animated ? step : LAST;
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { rootMargin: "-10% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!animated || !inView) return;
@@ -91,27 +99,23 @@ export function FlowDiagram() {
                         </svg>
                       ) : null}
                     </div>
-                    <motion.p
-                      className="mt-1 break-words font-mono sm:truncate text-[0.78rem] text-muted"
-                      initial={false}
-                      animate={{ opacity: reached ? 1 : 0.28, filter: reached ? "blur(0px)" : "blur(2px)" }}
-                      transition={{ duration: animated ? 0.45 : 0 }}
+                    <p
+                      className={`mt-1 break-words font-mono sm:truncate text-[0.78rem] text-muted transition-[opacity,filter] duration-500 motion-reduce:transition-none ${
+                        reached ? "opacity-100 blur-0" : "opacity-30 blur-[2px]"
+                      }`}
                     >
                       <span className={reached ? "text-text/85" : undefined}>{s.payload}</span>
-                    </motion.p>
+                    </p>
                   </div>
                 </div>
 
                 {!isLast ? (
                   <div className="relative ml-[2.15rem] h-8 w-px bg-line">
                     {animated && i === current ? (
-                      <motion.span
+                      <span
                         key={`pulse-${i}-${step}`}
-                        className="absolute -left-[3px] size-[7px] rounded-full"
-                        style={{ background: "var(--gradient-brand)", boxShadow: "0 0 12px 2px rgb(56 169 225 / 0.7)" }}
-                        initial={{ top: "-10%", opacity: 0 }}
-                        animate={{ top: "100%", opacity: [0, 1, 1, 0] }}
-                        transition={{ duration: STEP_MS / 1000, ease: "easeInOut", delay: 0.15 }}
+                        className="flow-pulse absolute -left-[3px] top-0 size-[7px] rounded-full"
+                        style={{ animationDuration: `${STEP_MS}ms` }}
                       />
                     ) : null}
                     <span

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/Button";
 import { navItems } from "@/content/nav";
@@ -13,7 +12,6 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
-  const reduce = useReducedMotion();
   const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -97,13 +95,12 @@ export function Navbar() {
                   }`}
                 >
                   {item.label}
-                  {active === item.id ? (
-                    <motion.span
-                      layoutId="nav-active"
-                      className="absolute inset-x-3.5 -bottom-[1px] h-px bg-accent"
-                      transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 36 }}
-                    />
-                  ) : null}
+                  <span
+                    aria-hidden
+                    className={`absolute inset-x-3.5 -bottom-[1px] h-px origin-center bg-accent transition-transform duration-300 ease-out motion-reduce:transition-none ${
+                      active === item.id ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
                 </Link>
               </li>
             ))}
@@ -130,18 +127,13 @@ export function Navbar() {
         </div>
       </div>
 
-      <AnimatePresence>
-        {open ? (
-          <motion.div
+      {open ? (
+          <div
             id="menu-mobile"
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="md:hidden fixed inset-x-0 top-16 bottom-0 border-t border-line bg-bg/95 backdrop-blur-xl"
-            initial={reduce ? false : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
+            className="menu-in md:hidden fixed inset-x-0 top-16 bottom-0 border-t border-line bg-bg/95 backdrop-blur-xl"
           >
             <nav aria-label="Principal" className="px-5 pt-6">
               <ul className="flex flex-col">
@@ -161,9 +153,8 @@ export function Navbar() {
                 Agendar diagnóstico
               </Button>
             </nav>
-          </motion.div>
+          </div>
         ) : null}
-      </AnimatePresence>
     </header>
   );
 }
