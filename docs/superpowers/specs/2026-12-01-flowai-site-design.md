@@ -65,7 +65,9 @@ Referências: agilidade e foco em autoridade individual do portfólio `alissonli
 | `line` | `rgba(255,255,255,0.08)` | bordas 1px |
 | `text` | `#E8EEF3` | texto primário |
 | `muted` | `#8A9AA8` | texto secundário |
-| `accent` | `#38A9E1` | 10% — CTAs, foco, estados ativos, dados-chave |
+| `accent` | `#B9FC01` | 10% — CTAs, foco, estados ativos, dados-chave (definido pelo João em 2026-12-01; antes `#38A9E1`) |
+| `accent-hover` | `#CDFF4A` | hover dos botões de destaque |
+| `brand` | `#38A9E1` | azul da logo: só no wordmark "SCALE" e no gradiente da marca |
 | `accent-ink` | `#04121B` | texto sobre botão `accent` |
 | `brand-deep` → `brand-glow` | `#1943D3` → `#A4F7FF` | gradiente da logo; **só** no símbolo e no diagrama do hero |
 
@@ -84,7 +86,8 @@ Uma família: **Archivo** (variável, eixos de peso e largura — `next/font/goo
 2. **A página é um fluxo:** a linha de conexão do diagrama continua como um trilho fino na margem esquerda (só desktop), com um nó em cada seção — funciona como indicador de progresso de leitura.
 3. **Honestidade como diferencial:** "em produção" vs. "em formação"; capacidades descritas, não métricas inventadas.
 4. **Raios por hierarquia:** painéis 20px, cards 14px, botões 10px, chips totalmente arredondados. Glassmorphism só na navbar e nos nós do diagrama.
-5. **Movimento:** o diagrama anima em loop; nas seções, apenas um reveal discreto do título (sem stagger em cada card). Interações (abas, filtros) animam para mostrar o que mudou. `prefers-reduced-motion` → diagrama estático no estado final, sem reveals.
+5. **Fundo vivo:** camada fixa só em CSS com a malha de pontos do canvas deslizando devagar e duas luzes difusas (azul da marca e um toque do verde de destaque) flutuando em ciclos de 38–52s; parada com `prefers-reduced-motion`.
+6. **Movimento:** o diagrama anima em loop; nas seções, apenas um reveal discreto do título (sem stagger em cada card). Interações (abas, filtros) animam para mostrar o que mudou. `prefers-reduced-motion` → diagrama estático no estado final, sem reveals.
 
 ## 5. Estrutura da página
 

@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { AmbientBackground } from "@/components/layout/AmbientBackground";
 import { site } from "@/content/site";
 import { heroContent } from "@/content/hero";
 
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Pular para o conteúdo
         </a>
         <JsonLd />
+        <AmbientBackground />
         <Navbar />
         {children}
         <Footer />

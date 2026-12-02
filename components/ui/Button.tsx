@@ -14,7 +14,7 @@ type ButtonProps = {
 const base =
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-btn)] font-semibold transition-[background-color,color,border-color,transform] duration-200 active:translate-y-px";
 const variants = {
-  primary: "bg-accent text-accent-ink hover:bg-[#5bbdec]",
+  primary: "bg-accent text-accent-ink hover:bg-accent-hover",
   ghost: "border border-line bg-surface/40 text-text hover:border-accent/50 hover:text-accent",
 };
 const sizes = { md: "h-12 px-5 text-[0.98rem]", sm: "h-10 px-4 text-[0.9rem]" };

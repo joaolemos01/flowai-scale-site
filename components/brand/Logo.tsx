@@ -8,7 +8,7 @@ export function Logo({ variant = "full", className = "" }: LogoProps) {
     <span className={`inline-flex items-center gap-2.5 ${className}`} aria-label="FlowAI Scale" role="img">
       <Mark className="h-8 w-auto" weight={26} />
       <span aria-hidden className="font-display text-[1.0625rem] leading-none tracking-[0.01em]">
-        <span className="text-text">FLOWAI</span> <span className="text-accent">SCALE</span>
+        <span className="text-text">FLOWAI</span> <span className="text-brand">SCALE</span>
       </span>
     </span>
   );

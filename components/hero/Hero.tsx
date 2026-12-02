@@ -8,11 +8,6 @@ import { FlowDiagram } from "./FlowDiagram";
 export function Hero() {
   return (
     <section id="inicio" data-hero aria-labelledby="hero-titulo" className="relative isolate overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28">
-      {/* malha de pontos do canvas de fluxo */}
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 opacity-60 [background-image:radial-gradient(rgb(255_255_255/0.07)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_70%_60%_at_70%_40%,#000_30%,transparent_75%)]"
-      />
       <div className="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-14 px-5 md:px-8 lg:grid-cols-12 lg:gap-10">
         <div className="min-w-0 lg:col-span-6">
           <Badge>{heroContent.badge}</Badge>

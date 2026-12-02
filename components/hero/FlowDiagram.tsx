@@ -64,7 +64,7 @@ export function FlowDiagram() {
                 <div
                   className={`relative z-10 flex items-start gap-3.5 rounded-[var(--radius-card)] border px-4 py-3.5 transition-colors duration-500 ${
                     isActive
-                      ? "border-accent/55 bg-surface-2/90 shadow-[0_0_0_4px_rgb(56_169_225/0.08)]"
+                      ? "border-accent/55 bg-surface-2/90 shadow-[0_0_0_4px_rgb(185_252_1/0.07)]"
                       : "border-line bg-surface-2/50"
                   }`}
                 >

@@ -7,7 +7,9 @@
   --color-line: rgb(255 255 255 / 0.08);
   --color-text: #e8eef3;
   --color-muted: #8a9aa8;
-  --color-accent: #38a9e1;
+  --color-accent: #b9fc01;
+  --color-accent-hover: #cdff4a;
+  --color-brand: #38a9e1;
   --color-accent-ink: #04121b;
   --color-brand-deep: #1943d3;
   --color-brand-glow: #a4f7ff;
@@ -47,7 +49,8 @@
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    background: rgb(56 169 225 / 0.35);
+    background: rgb(185 252 1 / 0.28);
+    color: var(--color-text);
   }
   :focus-visible {
     outline: 2px solid var(--color-accent);
@@ -71,4 +74,59 @@
 
 @utility font-wide {
   font-variation-settings: "wdth" 118;
+}
+
+/* ---------- fundo vivo (AmbientBackground) ---------- */
+.ambient-grid {
+  position: absolute;
+  inset: -44px;
+  background-image: radial-gradient(rgb(255 255 255 / 0.085) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 30%, #000 25%, transparent 80%);
+  animation: ambient-grid-drift 48s linear infinite;
+  will-change: transform;
+}
+
+.ambient-glow {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
+.ambient-glow--blue {
+  width: 70vmax;
+  height: 70vmax;
+  top: -28vmax;
+  right: -22vmax;
+  background: radial-gradient(closest-side, rgb(25 67 211 / 0.30), rgb(56 169 225 / 0.08) 55%, transparent);
+  animation: ambient-float-a 38s ease-in-out infinite alternate;
+}
+.ambient-glow--lime {
+  width: 55vmax;
+  height: 55vmax;
+  bottom: -30vmax;
+  left: -24vmax;
+  background: radial-gradient(closest-side, rgb(185 252 1 / 0.09), rgb(185 252 1 / 0.025) 50%, transparent);
+  animation: ambient-float-b 52s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-grid-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(22px, 22px, 0); }
+}
+@keyframes ambient-float-a {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-8vmax, 6vmax, 0) scale(1.08); }
+  100% { transform: translate3d(-3vmax, 12vmax, 0) scale(0.96); }
+}
+@keyframes ambient-float-b {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(10vmax, -6vmax, 0) scale(1.1); }
+  100% { transform: translate3d(4vmax, -12vmax, 0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-grid,
+  .ambient-glow {
+    animation: none;
+  }
 }

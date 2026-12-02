@@ -30,7 +30,7 @@ export function WhatsAppFab() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Conversar no WhatsApp"
-          className="fixed bottom-5 right-5 z-40 inline-flex size-14 items-center justify-center rounded-full bg-accent text-accent-ink shadow-[0_10px_30px_-8px_rgb(56_169_225/0.65)] transition-colors hover:bg-[#5bbdec] md:bottom-7 md:right-7"
+          className="fixed bottom-5 right-5 z-40 inline-flex size-14 items-center justify-center rounded-full bg-accent text-accent-ink shadow-[0_10px_30px_-8px_rgb(185_252_1/0.45)] transition-colors hover:bg-accent-hover md:bottom-7 md:right-7"
           initial={reduce ? false : { opacity: 0, scale: 0.6 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, scale: 0.6 }}

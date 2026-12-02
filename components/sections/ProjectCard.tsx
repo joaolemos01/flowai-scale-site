@@ -19,7 +19,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <Link
           href={`/projetos/${project.slug}`}
           aria-label={`Ver projeto: ${project.title}`}
-          className="mt-8 inline-flex h-11 w-fit items-center rounded-[var(--radius-btn)] bg-accent px-5 font-semibold text-accent-ink transition-colors after:absolute after:inset-0 after:content-[''] hover:bg-[#5bbdec]"
+          className="mt-8 inline-flex h-11 w-fit items-center rounded-[var(--radius-btn)] bg-accent px-5 font-semibold text-accent-ink transition-colors after:absolute after:inset-0 after:content-[''] hover:bg-accent-hover"
         >
           Ver projeto
         </Link>
