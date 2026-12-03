@@ -4,6 +4,10 @@
  */
 import sharp from "sharp";
 
+// limites do que conta como fundo (cinza/branco pouco saturado); ajustáveis por variável de ambiente
+const BG_SAT = Number(process.env.BG_SAT ?? 26);
+const BG_LUM = Number(process.env.BG_LUM ?? 96);
+
 async function main() {
   const [src, xs, ys, ws, hs, out, flag] = process.argv.slice(2);
   if (!src || !out) {
@@ -23,7 +27,7 @@ async function main() {
     const r = data[i], g = data[i + 1], b = data[i + 2];
     const max = Math.max(r, g, b), min = Math.min(r, g, b);
     const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-    return max - min < 26 && lum > 96;
+    return max - min < BG_SAT && lum > BG_LUM;
   };
 
   // flood fill a partir das bordas: só remove o cinza conectado ao fundo (olhos e brilhos internos ficam)
@@ -46,7 +50,14 @@ async function main() {
   for (let p = 0; p < W * H; p++) alpha[p] = bg[p] ? 0 : 255;
   // borda suave: desfoca só a máscara
   const soft = await sharp(alpha, { raw: { width: W, height: H, channels: 1 } }).blur(0.8).extractChannel(0).raw().toBuffer();
-  for (let p = 0; p < W * H; p++) data[p * 4 + 3] = soft[p];
+  // degradê opcional na base (FADE_FROM/FADE_TO em fração da altura): some o chão claro do render
+  const fadeFrom = Number(process.env.FADE_FROM ?? 2);
+  const fadeTo = Number(process.env.FADE_TO ?? 2);
+  for (let p = 0; p < W * H; p++) {
+    const fy = ((p / W) | 0) / H;
+    const k = fy <= fadeFrom ? 1 : fy >= fadeTo ? 0 : 1 - (fy - fadeFrom) / (fadeTo - fadeFrom);
+    data[p * 4 + 3] = Math.round(soft[p] * k * k * (3 - 2 * k));
+  }
 
   let img = sharp(data, { raw: { width: W, height: H, channels: 4 } });
   if (flag === "--flip") img = img.flop();

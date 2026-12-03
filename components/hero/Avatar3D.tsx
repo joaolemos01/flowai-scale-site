@@ -14,7 +14,7 @@ type Avatar3DProps = {
  * Avatar 3D low-poly do João.
  *
  * Hoje usa um render com fundo transparente (public/avatar/*.webp), recortado de
- * .superpowers/avatar-source.jpg por scripts/extract-avatar.ts.
+ * renders originais (setup acenando para o hero, pose frontal para o Sobre) por scripts/extract-avatar.ts.
  *
  * Para trocar por um modelo .glb/.gltf no futuro: coloque o arquivo em public/avatar/,
  * instale three + @react-three/fiber + @react-three/drei e troque o corpo deste componente

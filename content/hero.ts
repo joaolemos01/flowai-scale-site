@@ -20,10 +20,10 @@ export const flowSteps: { id: FlowStepId; label: string; payload: string }[] = [
 /** Palco do hero: avatar + elementos dev flutuantes (conteúdo ilustrativo, sem métricas). */
 export const heroStage = {
   avatar: {
-    src: "/avatar/joao-3d.webp",
-    width: 381,
-    height: 893,
-    alt: "João Lemos em versão 3D low-poly",
+    src: "/avatar/joao-setup.webp",
+    width: 1269,
+    height: 630,
+    alt: "João Lemos em versão 3D low-poly acenando, sentado no seu setup de trabalho",
   },
   terminal: {
     title: "deploy.sh",
