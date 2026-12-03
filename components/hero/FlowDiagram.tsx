@@ -99,12 +99,14 @@ export function FlowDiagram() {
                         </svg>
                       ) : null}
                     </div>
-                    <p
-                      className={`mt-1 break-words font-mono sm:truncate text-[0.78rem] text-muted transition-[opacity,filter] duration-500 motion-reduce:transition-none ${
-                        reached ? "opacity-100 blur-0" : "opacity-30 blur-[2px]"
-                      }`}
-                    >
-                      <span className={reached ? "text-text/85" : undefined}>{s.payload}</span>
+                    <p className="mt-1 break-words font-mono text-[0.78rem] text-muted sm:truncate">
+                      {reached ? (
+                        <span key={`on-${s.id}`} className="payload-in text-text/85 sm:truncate">
+                          {s.payload}
+                        </span>
+                      ) : (
+                        <span key={`off-${s.id}`}>aguardando…</span>
+                      )}
                     </p>
                   </div>
                 </div>

@@ -1,7 +1,8 @@
 export const founder = {
   name: "João Lemos",
   role: "Fundador & Engenheiro da FlowAI Scale",
-  photo: "/foto-joao-lemos.jpg",
+  photo: "/foto-joao-lemos.jpg", // usada só nos dados estruturados (SEO)
+  avatar: { src: "/avatar/joao-3d-front.webp", width: 503, height: 888, alt: "João Lemos em versão 3D low-poly" },
   title: "Engenharia de Software & Automação Inteligente: Transformando Gargalos Operacionais em Escala Previsível",
   pas: [
     "Empresas não perdem dinheiro por falta de demanda — perdem por processos manuais lentos, atendimento fragmentado e sistemas que não conversam entre si. Enquanto equipes gastam horas copiando dados, respondendo leads com atraso e apagando incêndios operacionais, concorrentes mais ágeis capturam o mercado em tempo real.",

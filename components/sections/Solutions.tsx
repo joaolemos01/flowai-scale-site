@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { whatsappLink } from "@/lib/whatsapp";
+import { LiveDot } from "@/components/ui/DevWindow";
 
 const ICONS: Record<Solution["id"], LucideIcon> = { agentes: Bot, processos: Workflow, backend: Server };
 
@@ -40,6 +41,7 @@ export function Solutions() {
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-8">
       <div
         role="tablist"
+        data-reveal=""
         aria-label="Soluções"
         className="-mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0"
       >
@@ -82,7 +84,19 @@ export function Solutions() {
         })}
       </div>
 
-      <div className="relative min-h-[34rem] rounded-[var(--radius-panel)] border border-line bg-surface p-6 sm:p-8 md:p-10">
+      <div data-reveal="" className="relative min-h-[34rem] overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface">
+        <div aria-hidden className="flex h-10 items-center gap-3 border-b border-line px-5 font-mono text-[0.75rem] text-muted">
+          <span className="flex gap-1.5">
+            <span className="size-2 rounded-full bg-white/15" />
+            <span className="size-2 rounded-full bg-white/15" />
+            <span className="size-2 rounded-full bg-white/15" />
+          </span>
+          <span className="min-w-0 flex-1 truncate">~/flowai/solucoes/{solutions[active].id}.md</span>
+          <span className="inline-flex shrink-0 items-center gap-1.5">
+            <LiveDot /> disponível
+          </span>
+        </div>
+        <div className="p-6 sm:p-8 md:p-10">
         {solutions.map((current, i) => (
           <div
             key={current.id}
@@ -134,6 +148,7 @@ export function Solutions() {
             </div>
           </div>
         ))}
+        </div>
       </div>
     </div>
   );

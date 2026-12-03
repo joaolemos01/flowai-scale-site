@@ -33,15 +33,15 @@ export function Stack() {
             <h3 className="text-xl font-semibold">{g.title}</h3>
             <p className="text-[0.95rem] text-muted">{g.description}</p>
           </div>
-          <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-3 lg:grid-cols-5">
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {g.items.map((item) => (
-              <li key={item.name} className="group flex min-h-[7.5rem] flex-col justify-between gap-6 bg-bg p-5 transition-colors hover:bg-surface">
+              <li key={item.name} data-reveal="" className="group flex min-h-[7.5rem] flex-col justify-between gap-6 rounded-[var(--radius-card)] border border-line bg-bg/70 p-5 transition-colors hover:border-white/15 hover:bg-surface">
                 <span className="inline-flex size-10 items-center justify-center rounded-[10px] border border-line text-muted transition-colors group-hover:text-accent">
                   <ItemMark item={item} />
                 </span>
                 <span>
                   <span data-stack-name={item.name} className="block font-semibold">{item.name}</span>
-                  {item.note ? <span className="mt-0.5 block text-[0.85rem] text-muted">{item.note}</span> : null}
+                  {item.note ? <span className="mt-0.5 block font-mono text-[0.75rem] text-muted">{"// "}{item.note}</span> : null}
                 </span>
               </li>
             ))}

@@ -50,7 +50,7 @@ export function LabGrid({ repos, caseByRepo, now }: { repos: LabRepo[]; caseByRe
       ) : null}
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((r) => (
-          <li key={r.name}>
+          <li key={r.name} className="min-w-0">
             <LabCard repo={r} caseSlug={caseByRepo[r.name]} now={now} />
           </li>
         ))}

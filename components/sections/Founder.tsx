@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { Avatar3D } from "@/components/hero/Avatar3D";
+import { DevWindow, LiveDot } from "@/components/ui/DevWindow";
 import { founder } from "@/content/founder";
 import { site } from "@/content/site";
 import { parseBold } from "@/lib/rich";
@@ -8,17 +9,24 @@ import { BrandIcon } from "@/components/ui/BrandIcon";
 
 export function FounderAside() {
   return (
-    <aside className="lg:sticky lg:top-24">
-      <div className="relative w-full max-w-[320px] overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface">
-        <Image
-          src={founder.photo}
-          alt={founder.name}
-          width={301}
-          height={404}
-          sizes="320px"
-          className="h-auto w-full"
+    <aside data-reveal="" className="lg:sticky lg:top-24">
+      <DevWindow
+        title="avatar/joao-3d"
+        status={
+          <span className="inline-flex items-center gap-1.5">
+            <LiveDot /> disponível
+          </span>
+        }
+        className="w-full max-w-[320px] !rounded-[var(--radius-panel)]"
+        bodyClassName="relative aspect-[4/5] overflow-hidden bg-[radial-gradient(closest-side_at_50%_38%,rgb(56_169_225/0.30),rgb(25_67_211/0.14)_55%,transparent)]"
+      >
+        <div aria-hidden className="absolute inset-0 opacity-70 [background-image:radial-gradient(rgb(255_255_255/0.08)_1px,transparent_1.2px)] [background-size:18px_18px]" />
+        <Avatar3D
+          {...founder.avatar}
+          sizes="440px"
+          className="absolute left-1/2 top-5 w-[136%] max-w-none -translate-x-1/2"
         />
-      </div>
+      </DevWindow>
       <p className="mt-5 text-lg font-semibold">{founder.name}</p>
       <p className="text-muted">{founder.role}</p>
 
@@ -32,7 +40,7 @@ export function FounderAside() {
                 i === founder.timeline.length - 1 ? "bg-accent" : "bg-muted/50"
               }`}
             />
-            <span className="block text-[0.85rem] text-muted">{t.period}</span>
+            <span className="block font-mono text-[0.78rem] text-muted">{t.period}</span>
             <span className="block text-[0.95rem]">{t.label}</span>
           </li>
         ))}
@@ -43,7 +51,7 @@ export function FounderAside() {
         {founder.certifications.map((c) => (
           <li key={c.name} className="flex items-baseline justify-between gap-4 text-[0.95rem]">
             <span>{c.name}</span>
-            <span className={`shrink-0 text-[0.82rem] ${c.status === "em andamento" ? "text-accent" : "text-muted"}`}>{c.status}</span>
+            <span className={`shrink-0 font-mono text-[0.75rem] ${c.status === "em andamento" ? "text-accent" : "text-muted"}`}>{c.status}</span>
           </li>
         ))}
       </ul>
@@ -56,7 +64,7 @@ export function FounderAside() {
 
 export function FounderStory() {
   return (
-    <div className="max-w-[40rem]">
+    <div data-reveal="" className="max-w-[40rem]">
       <div className="space-y-5 text-[1.0625rem] leading-[1.75] text-text/85">
         {founder.pas.map((p) => (
           <p key={p.slice(0, 24)} className="text-pretty">

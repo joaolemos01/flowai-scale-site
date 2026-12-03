@@ -16,3 +16,40 @@ export const flowSteps: { id: FlowStepId; label: string; payload: string }[] = [
   { id: "db", label: "Postgres / CRM", payload: "INSERT INTO leads (origem, intenção) …" },
   { id: "conversion", label: "Conversão", payload: "Reunião marcada às 14h" },
 ];
+
+/** Palco do hero: avatar + elementos dev flutuantes (conteúdo ilustrativo, sem métricas). */
+export const heroStage = {
+  avatar: {
+    src: "/avatar/joao-3d.webp",
+    width: 381,
+    height: 893,
+    alt: "João Lemos em versão 3D low-poly",
+  },
+  terminal: {
+    title: "deploy.sh",
+    lines: [
+      { kind: "cmd", text: "flowai deploy --agente whatsapp" },
+      { kind: "ok", text: "fluxo n8n publicado" },
+      { kind: "ok", text: "webhook conectado ao CRM" },
+      { kind: "live", text: "agente ativo 24/7" },
+    ],
+  },
+  code: {
+    title: "agente.py",
+    lines: [
+      "def qualificar(lead):",
+      "    intencao = llm.classificar(lead)",
+      "    crm.salvar(lead, intencao)",
+      "    return agenda.propor(lead)",
+    ],
+  },
+  chips: [
+    { id: "n8n", label: "Workflow n8n" },
+    { id: "api", label: "API em Java" },
+  ],
+  badge: "automação · agentes de ia · engenharia · ",
+  notes: {
+    left: "Atendimento que não dorme.",
+    right: "Menos trabalho manual. Mais escala.",
+  },
+} as const;

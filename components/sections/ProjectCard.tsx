@@ -6,7 +6,7 @@ import { Chip } from "@/components/ui/Chip";
 export function ProjectCard({ project }: { project: Project }) {
   const host = project.liveUrl ? new URL(project.liveUrl).host : null;
   return (
-    <article className="group relative grid overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+    <article data-reveal="" className="group relative grid overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <div className="flex flex-col p-6 sm:p-8 md:p-10">
         <p className="text-[0.9rem] text-muted">{project.context}</p>
         <h4 className="mt-2 font-display text-[1.6875rem] leading-tight">{project.title}</h4>

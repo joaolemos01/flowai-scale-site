@@ -74,7 +74,7 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
         <section aria-label="Como o projeto foi feito" className="mt-20">
           <ol className="grid gap-px overflow-hidden rounded-[var(--radius-panel)] border border-line bg-line md:grid-cols-3">
             {steps.map((s, i) => (
-              <li key={s.title} className="bg-surface p-7 md:p-8">
+              <li key={s.title} data-reveal="" className="bg-surface p-7 md:p-8">
                 <span className="text-[0.9rem] text-accent">
                   {i + 1} de {steps.length}
                 </span>
