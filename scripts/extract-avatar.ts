@@ -7,6 +7,8 @@ import sharp from "sharp";
 // limites do que conta como fundo (cinza/branco pouco saturado); ajustáveis por variável de ambiente
 const BG_SAT = Number(process.env.BG_SAT ?? 26);
 const BG_LUM = Number(process.env.BG_LUM ?? 96);
+// BG_DARK=1: fundo preto (fundo = pixels escuros abaixo de BG_LUM) em vez de claro
+const BG_DARK = process.env.BG_DARK === "1";
 
 async function main() {
   const [src, xs, ys, ws, hs, out, flag] = process.argv.slice(2);
@@ -27,7 +29,7 @@ async function main() {
     const r = data[i], g = data[i + 1], b = data[i + 2];
     const max = Math.max(r, g, b), min = Math.min(r, g, b);
     const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-    return max - min < BG_SAT && lum > BG_LUM;
+    return max - min < BG_SAT && (BG_DARK ? lum < BG_LUM : lum > BG_LUM);
   };
 
   // flood fill a partir das bordas: só remove o cinza conectado ao fundo (olhos e brilhos internos ficam)

@@ -20,9 +20,9 @@ export const flowSteps: { id: FlowStepId; label: string; payload: string }[] = [
 /** Palco do hero: avatar + elementos dev flutuantes (conteúdo ilustrativo, sem métricas). */
 export const heroStage = {
   avatar: {
-    src: "/avatar/joao-setup.webp",
-    width: 1269,
-    height: 630,
+    src: "/avatar/joao-setup-dark.webp",
+    width: 1070,
+    height: 710,
     alt: "João Lemos em versão 3D low-poly acenando, sentado no seu setup de trabalho",
   },
   terminal: {
@@ -32,15 +32,6 @@ export const heroStage = {
       { kind: "ok", text: "fluxo n8n publicado" },
       { kind: "ok", text: "webhook conectado ao CRM" },
       { kind: "live", text: "agente ativo 24/7" },
-    ],
-  },
-  code: {
-    title: "agente.py",
-    lines: [
-      "def qualificar(lead):",
-      "    intencao = llm.classificar(lead)",
-      "    crm.salvar(lead, intencao)",
-      "    return agenda.propor(lead)",
     ],
   },
   chips: [
