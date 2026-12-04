@@ -1,5 +1,6 @@
 import { site } from "@/content/site";
 import { humanizeRepoName } from "./format";
+import { safeHttpUrl } from "./security";
 
 export type LabRepo = {
   name: string;
@@ -45,8 +46,8 @@ export function normalizeRepos(raw: unknown[]): LabRepo[] {
       description: blankToNull(r.description),
       language: blankToNull(r.language),
       tags: topics.filter((t) => t !== PORTFOLIO_TOPIC),
-      url: r.html_url,
-      homepage: blankToNull(r.homepage),
+      url: safeHttpUrl(r.html_url) ?? `https://github.com/${site.githubUser}/${r.name}`,
+      homepage: safeHttpUrl(blankToNull(r.homepage)),
       isFork: Boolean(r.fork),
       pushedAt: r.pushed_at,
     }))

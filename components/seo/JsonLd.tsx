@@ -1,5 +1,6 @@
 import { site } from "@/content/site";
 import { heroContent } from "@/content/hero";
+import { jsonLdHtml } from "@/lib/security";
 
 export function JsonLd() {
   const data = {
@@ -14,7 +15,7 @@ export function JsonLd() {
         description: heroContent.subtitle,
         areaServed: "BR",
         address: { "@type": "PostalAddress", addressLocality: "Campina Grande", addressRegion: "PB", addressCountry: "BR" },
-        contactPoint: { "@type": "ContactPoint", telephone: "+55-83-98678-3915", contactType: "sales", availableLanguage: "Portuguese" },
+        contactPoint: { "@type": "ContactPoint", telephone: `+${site.whatsapp.number}`, contactType: "sales", availableLanguage: "Portuguese" },
         founder: { "@id": `${site.url}/#founder` },
         sameAs: [site.links.instagram],
       },

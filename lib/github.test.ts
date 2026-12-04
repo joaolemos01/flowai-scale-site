@@ -13,8 +13,12 @@ describe("normalizeRepos", () => {
   });
   it("remove portfolio das tags e normaliza campos vazios para null", () => {
     expect(normalizeRepos(raw)[1]).toMatchObject({
-      tags: ["java"], homepage: null, description: null, language: null, url: "u/a", title: "A",
+      tags: ["java"], homepage: null, description: null, language: null, url: "https://github.com/joaolemos01/a", title: "A",
     });
+  });
+  it("descarta homepage que não é http(s)", () => {
+    const out = normalizeRepos([{ name: "z", topics: ["portfolio"], pushed_at: "2026-11-01T00:00:00Z", homepage: "javascript:alert(1)", html_url: "https://github.com/u/z" }]);
+    expect(out[0].homepage).toBeNull();
   });
   it("marca forks", () => {
     expect(normalizeRepos(raw)[0].isFork).toBe(true);
