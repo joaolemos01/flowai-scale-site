@@ -9,8 +9,8 @@ export const site = {
   copyrightYear: 2026,
   githubUser: "joaolemos01",
   whatsapp: {
-    number: "5583986783915",
-    display: "(83) 98678-3915",
+    number: "5583933003576",
+    display: "(83) 93300-3576",
     defaultMessage: "Olá, João! Vim pelo site da FlowAI Scale e quero agendar um diagnóstico.",
   },
   links: {

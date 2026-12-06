@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 describe("whatsappLink", () => {
   it("usa a mensagem padrão quando nenhuma é passada", () => {
     expect(whatsappLink()).toBe(
-      "https://wa.me/5583986783915?text=" + encodeURIComponent(site.whatsapp.defaultMessage),
+      "https://wa.me/5583933003576?text=" + encodeURIComponent(site.whatsapp.defaultMessage),
     );
   });
 

@@ -32,7 +32,7 @@ Referências: agilidade e foco em autoridade individual do portfólio `alissonli
 - Stack obrigatória: Next.js (App Router) + TypeScript + Tailwind CSS + Framer Motion + Lucide.
 - Arquivos na raiz: `logo-flowai.png.jpeg` (mockup JPEG com fundo grafite e marca d'água do Gemini — **não usável diretamente**), `foto-joao-lemos.jpeg` (301×404 px — boa para avatar até ~320 px), `curriculo-joao-lemos.pdf.pdf`.
 - GitHub: `joaolemos01`. Repositórios públicos hoje: `site-betania-advocacia` (HTML), `api-notificacoes-design-patterns` (Java), `dio-spring-boot-learning-track` (Java, fork da trilha DIO). Nenhum tem *topics*, descrição completa ou link de demo ainda.
-- Contatos: WhatsApp `5583986783915` / `(83) 98678-3915`; Instagram `@flowaiscale`; LinkedIn `https://www.linkedin.com/in/joao-lemos-111475360/`; GitHub `https://github.com/joaolemos01`.
+- Contatos: WhatsApp `5583933003576` / `(83) 93300-3576` (atualizado em 2026-12-06); Instagram `@flowaiscale`; LinkedIn `https://www.linkedin.com/in/joao-lemos-111475360/`; GitHub `https://github.com/joaolemos01`.
 - Dados do currículo para enriquecer "Sobre": trajetória comercial (Bompreço 2018–19 → Magazine Luiza 2020–22 → gestor/representante comercial 2022–25 → operação/estoque na Mega Giro 2025–26), certificações **Automações com n8n** e **CI&T — Java AI Copilot**, formação em Engenharia Elétrica e Eletrônica (UNINASSAU), base em Campina Grande-PB.
 - AWS: **curso em andamento**. C++: **autodidata**.
 
@@ -200,7 +200,7 @@ Dois grupos rotulados "Em produção" e "Em formação" (AWS com nota "certifica
 - Botões LinkedIn e GitHub logo abaixo do texto.
 
 ### 5.7 Footer e conversão contínua
-- Footer: símbolo + wordmark, Instagram `@flowaiscale`, WhatsApp `(83) 98678-3915`, LinkedIn, GitHub, "© 2026 FlowAI Scale · Campina Grande-PB".
+- Footer: símbolo + wordmark, Instagram `@flowaiscale`, WhatsApp `(83) 93300-3576`, LinkedIn, GitHub, "© 2026 FlowAI Scale · Campina Grande-PB".
 - Botão flutuante de WhatsApp (canto inferior direito, `accent`), mensagem: "Olá, João! Vim pelo site da FlowAI Scale e quero agendar um diagnóstico." Aparece após o hero sair da tela, para não duplicar o CTA principal.
 
 ## 6. Arquitetura técnica
