@@ -45,6 +45,7 @@ const nextConfig: NextConfig = {
       // arquivos do escritório com hash no nome: nunca mudam
       { source: "/escritorio/assets/:arquivo*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       { source: "/escritorio/modelos/:arquivo*", headers: [{ key: "Cache-Control", value: "public, max-age=86400" }] },
+      { source: "/escritorio/pessoas/:arquivo*", headers: [{ key: "Cache-Control", value: "public, max-age=86400" }] },
     ];
   },
   // escritório 3D: site estático próprio, gerado em escritorio-flowai-scale e copiado para public/escritorio
