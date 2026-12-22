@@ -40,7 +40,16 @@ const nextConfig: NextConfig = {
   // desligado: com ele, slugs inexistentes em /projetos respondiam 200 em vez de 404
   partialPrefetching: false,
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      // arquivos do escritório com hash no nome: nunca mudam
+      { source: "/escritorio/assets/:arquivo*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      { source: "/escritorio/modelos/:arquivo*", headers: [{ key: "Cache-Control", value: "public, max-age=86400" }] },
+    ];
+  },
+  // escritório 3D: site estático próprio, gerado em escritorio-flowai-scale e copiado para public/escritorio
+  async rewrites() {
+    return [{ source: "/escritorio", destination: "/escritorio/index.html" }];
   },
   turbopack: {
     rules: {

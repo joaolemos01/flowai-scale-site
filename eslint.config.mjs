@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     // workspace local do processo de execução (não versionado)
     ".superpowers/**",
     "test-results/**",
+    // build pronto do escritório 3D
+    "public/escritorio/**",
   ]),
 ]);
 
