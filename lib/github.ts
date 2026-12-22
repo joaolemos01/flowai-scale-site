@@ -77,3 +77,17 @@ export async function settleLabFeed(load: () => Promise<LabFeed>): Promise<LabFe
     return { repos: [], fetchedAt: "" };
   }
 }
+
+/**
+ * Carga usada dentro do cache. No build, uma falha do GitHub (fora do ar ou limite de consultas) vira feed vazio,
+ * porque um erro ali derrubaria o deploy inteiro. Com o site no ar, lança: a revalidação falha e a última versão boa fica.
+ */
+export async function loadLabFeed(building: boolean): Promise<{ feed: LabFeed; degraded: boolean }> {
+  try {
+    return { feed: { repos: await fetchLabRepos(), fetchedAt: new Date().toISOString() }, degraded: false };
+  } catch (err) {
+    if (!building) throw err;
+    console.warn("[lab] build sem o feed do GitHub:", err instanceof Error ? err.message : err);
+    return { feed: { repos: [], fetchedAt: new Date().toISOString() }, degraded: true };
+  }
+}

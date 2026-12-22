@@ -34,7 +34,7 @@ export function JsonLd() {
     <script
       type="application/ld+json"
       // conteúdo estático gerado a partir de content/site.ts
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\u003c") }}
+      dangerouslySetInnerHTML={{ __html: jsonLdHtml(data) }}
     />
   );
 }

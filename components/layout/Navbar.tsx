@@ -62,20 +62,28 @@ export function Navbar() {
       e.preventDefault();
       list[next].focus();
     };
+    // a partir de md o menu some: fecha para não deixar a página inerte e sem rolagem
+    const wide = window.matchMedia("(min-width: 48rem)");
+    const onWide = () => {
+      if (wide.matches) setOpen(false);
+    };
+    wide.addEventListener("change", onWide);
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
       cancelAnimationFrame(raf);
       outside.forEach((el) => el.removeAttribute("inert"));
+      wide.removeEventListener("change", onWide);
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
   }, [open]);
 
   return (
+    <>
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
-        scrolled || open ? "border-line bg-bg/70 backdrop-blur-xl backdrop-saturate-150" : "border-transparent"
+        open ? "border-line bg-bg" : scrolled ? "border-line bg-bg/70 backdrop-blur-xl backdrop-saturate-150" : "border-transparent"
       }`}
     >
       <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-6 px-5 md:px-8">
@@ -127,34 +135,39 @@ export function Navbar() {
         </div>
       </div>
 
-      {open ? (
-          <div
-            id="menu-mobile"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Menu"
-            className="menu-in md:hidden fixed inset-x-0 top-16 bottom-0 border-t border-line bg-bg/95 backdrop-blur-xl"
-          >
-            <nav aria-label="Principal" className="px-5 pt-6">
-              <ul className="flex flex-col">
-                {navItems.map((item) => (
-                  <li key={item.id} className="border-b border-line">
-                    <Link
-                      href={`/#${item.id}`}
-                      onClick={() => setOpen(false)}
-                      className="block py-4 font-display text-2xl"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <Button href={whatsappLink()} className="mt-8 w-full">
-                Agendar diagnóstico
-              </Button>
-            </nav>
-          </div>
-        ) : null}
     </header>
+
+      {/* Fora do <header> de propósito: o backdrop-filter dele viraria a referência do position: fixed
+          e o painel ficaria com altura zero quando a página está rolada. */}
+      {open ? (
+        <div
+          id="menu-mobile"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          className="menu-in fixed inset-x-0 bottom-0 top-16 z-[45] overflow-y-auto overscroll-contain bg-bg md:hidden"
+        >
+          <nav aria-label="Principal" className="px-5 pb-10 pt-4">
+            <ul className="flex flex-col">
+              {navItems.map((item) => (
+                <li key={item.id} className="border-b border-line">
+                  <Link
+                    href={`/#${item.id}`}
+                    onClick={() => setOpen(false)}
+                    aria-current={active === item.id ? "true" : undefined}
+                    className="block py-4 font-display text-2xl transition-colors hover:text-accent aria-[current=true]:text-accent"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Button href={whatsappLink()} className="mt-8 w-full">
+              Agendar diagnóstico
+            </Button>
+          </nav>
+        </div>
+      ) : null}
+    </>
   );
 }

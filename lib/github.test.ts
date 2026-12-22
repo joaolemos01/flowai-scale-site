@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchLabRepos, normalizeRepos, settleLabFeed } from "./github";
+import { fetchLabRepos, loadLabFeed, normalizeRepos, settleLabFeed } from "./github";
 
 const raw = [
   { name: "a", topics: ["portfolio", "java"], pushed_at: "2026-11-20T00:00:00Z", description: null, language: null, homepage: "", fork: false, html_url: "u/a" },
@@ -59,5 +59,24 @@ describe("settleLabFeed", () => {
   });
   it("cai no feed vazio quando não há nada em cache e a carga falha", async () => {
     await expect(settleLabFeed(async () => { throw new Error("403"); })).resolves.toMatchObject({ repos: [] });
+  });
+});
+
+describe("loadLabFeed", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("no build, falha do GitHub vira feed vazio em vez de derrubar o deploy", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 403 }));
+    await expect(loadLabFeed(true)).resolves.toMatchObject({ feed: { repos: [] }, degraded: true });
+  });
+  it("com o site no ar, falha lança para o cache manter a última versão boa", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 403 }));
+    await expect(loadLabFeed(false)).rejects.toThrow("403");
+  });
+  it("sucesso devolve o feed completo", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => raw }));
+    const r = await loadLabFeed(true);
+    expect(r.degraded).toBe(false);
+    expect(r.feed.repos).toHaveLength(2);
   });
 });
