@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-for (const path of ["/", "/projetos/betania-advocacia"]) {
+for (const path of ["/", "/projetos/betania-advocacia", "/privacidade", "/termos"]) {
   for (const width of [390, 360]) {
     test(`sem overflow horizontal em ${path} a ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 });

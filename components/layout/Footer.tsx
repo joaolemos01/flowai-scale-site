@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { site } from "@/content/site";
@@ -47,8 +48,16 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-line">
-        <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-1 px-5 py-6 text-[0.875rem] text-muted sm:flex-row sm:justify-between md:px-8">
+        <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-3 px-5 py-6 text-[0.875rem] text-muted sm:flex-row sm:items-center sm:justify-between md:px-8">
           <span>© {site.copyrightYear} FlowAI Scale</span>
+          <nav aria-label="Documentos" className="flex flex-wrap gap-x-6 gap-y-1">
+            <Link href="/privacidade" className="py-1 transition-colors hover:text-accent">
+              Privacidade
+            </Link>
+            <Link href="/termos" className="py-1 transition-colors hover:text-accent">
+              Termos de serviço
+            </Link>
+          </nav>
           <span>{site.location}</span>
         </div>
       </div>

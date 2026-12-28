@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-for (const path of ["/", "/projetos/betania-advocacia"]) {
+for (const path of ["/", "/projetos/betania-advocacia", "/privacidade", "/termos"]) {
   test(`cabeçalhos de segurança em ${path}`, async ({ request }) => {
     const res = await request.get(path);
     const h = res.headers();
